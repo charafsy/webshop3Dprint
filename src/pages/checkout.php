@@ -114,12 +114,12 @@ require __DIR__ . '/../includes/header.php';
                 <div class="form-grid">
                     <div class="<?= field_class($errors, 'first_name') ?>">
                         <label for="first_name">Voornaam <span class="req" aria-hidden="true">*</span></label>
-                        <input class="input" id="first_name" name="first_name" autocomplete="given-name" required maxlength="100" pattern="[\\p{L}][\\p{L}\\p{M} .'-]*" value="<?= e($data['first_name']) ?>"<?= aria_error($errors, 'first_name') ?>>
+                        <input class="input" id="first_name" name="first_name" autocomplete="given-name" required maxlength="100" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .'-]*" value="<?= e($data['first_name']) ?>"<?= aria_error($errors, 'first_name') ?>>
                         <?= field_error($errors, 'first_name') ?: '<p class="field__error">Vul je voornaam in.</p>' ?>
                     </div>
                     <div class="<?= field_class($errors, 'last_name') ?>">
                         <label for="last_name">Achternaam <span class="req" aria-hidden="true">*</span></label>
-                        <input class="input" id="last_name" name="last_name" autocomplete="family-name" required maxlength="100" pattern="[\\p{L}][\\p{L}\\p{M} .'-]*" value="<?= e($data['last_name']) ?>"<?= aria_error($errors, 'last_name') ?>>
+                        <input class="input" id="last_name" name="last_name" autocomplete="family-name" required maxlength="100" pattern="[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .'-]*" value="<?= e($data['last_name']) ?>"<?= aria_error($errors, 'last_name') ?>>
                         <?= field_error($errors, 'last_name') ?: '<p class="field__error">Vul je achternaam in.</p>' ?>
                     </div>
                     <div class="<?= field_class($errors, 'email') ?>">
