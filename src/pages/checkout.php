@@ -46,6 +46,8 @@ if (is_post()) {
     if ($data['payment'] === 'contant' && $data['shipping'] !== 'afhalen') $errors['payment'] = 'Betalen bij afhalen kan alleen als je de bestelling komt ophalen.';
     if ($data['shipping'] === 'postnl') validate_address($data, $errors);
     if (!$data['terms']) $errors['terms'] = 'Ga akkoord met de algemene voorwaarden om je bestelling te plaatsen.';
+    if (!valid_name($data['first_name'])) $errors['first_name'] = 'Vul een geldige voornaam in.';
+    if (!valid_name($data['last_name'])) $errors['last_name'] = 'Vul een geldige achternaam in.';
 
     if (!$errors) {
         try {

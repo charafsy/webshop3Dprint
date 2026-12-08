@@ -26,6 +26,8 @@ if (is_post()) {
     if (mb_strlen($password) < 8) $errors['password'] = 'Kies een wachtwoord van minimaal 8 tekens.';
     elseif ($password !== $confirm) $errors['password_confirm'] = 'De wachtwoorden komen niet overeen.';
     if (!$data['terms']) $errors['terms'] = 'Ga akkoord met het privacybeleid.';
+    if (!valid_name($data['first_name'])) $errors['first_name'] = 'Vul een geldige voornaam in.';
+    if (!valid_name($data['last_name'])) $errors['last_name'] = 'Vul een geldige achternaam in.';
 
     if (!$errors) {
         $id = create_user($data + ['password' => $password]);

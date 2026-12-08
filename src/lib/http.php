@@ -116,11 +116,27 @@ function valid_phone(string $phone): bool
     return (bool) preg_match('/^[0-9+\-\s()]{8,20}$/', $phone);
 }
 
+function valid_name(string $name): bool
+{
+    $name = trim($name);
+    return mb_strlen($name) >= 2
+        && mb_strlen($name) <= 100
+        && (bool) preg_match('/^[\p{L}][\p{L}\p{M}\s\'’.\-]*$/u', $name);
+}
+
+function valid_city(string $city): bool
+{
+    $city = trim($city);
+    return mb_strlen($city) >= 2
+        && mb_strlen($city) <= 80
+        && (bool) preg_match('/^[\p{L}][\p{L}\p{M}\s\'’.\-]*$/u', $city);
+}
+
 /** Controleert de adresvelden en vult $errors aan. */
 function validate_address(array $data, array &$errors): void
 {
-    if ($data['street'] === '') $errors['street'] = 'Vul je straatnaam in.';
-    if (!preg_match('/^[0-9]{1,5}\s?[a-zA-Z0-9\-]{0,6}$/', $data['house_number'])) $errors['house_number'] = 'Vul een geldig huisnummer in.';
+    if (mb_strlen(trim($data['street'])) < 2) $errors['street'] = 'Vul je straatnaam in.';
+    if (!preg_match('/^[1-9][0-9]{0,4}\s?[a-zA-Z0-9\-]{0,6}$/', $data['house_number'])) $errors['house_number'] = 'Vul een geldig huisnummer in, bijvoorbeeld 20A.';
     if (!valid_postcode($data['postcode'])) $errors['postcode'] = 'Vul een geldige postcode in, bijvoorbeeld 1234 AB.';
-    if ($data['city'] === '') $errors['city'] = 'Vul je woonplaats in.';
+    if (!valid_city($data['city'])) $errors['city'] = 'Vul een geldige plaatsnaam in.';
 }

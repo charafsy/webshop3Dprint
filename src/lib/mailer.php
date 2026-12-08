@@ -4,20 +4,21 @@
  * Staat 'mail.enabled' uit (lokaal), dan wordt de mail in storage/logs/mail.log geschreven.
  */
 
-function send_mail(string $to, string $subject, string $body): bool
+function send_mail(string $to, string $subject, string $body, ?string $replyTo = null): bool
 {
     $cfg = $GLOBALS['config']['mail'] ?? [];
     $from = $cfg['from'] ?? 'info@vormlab.nl';
     $fromName = $cfg['from_name'] ?? 'Vormlab';
 
     if (empty($cfg['enabled'])) {
-        $log = sprintf("==== %s ====\nAan: %s\nOnderwerp: %s\n\n%s\n\n", date('Y-m-d H:i:s'), $to, $subject, $body);
+        $replyLine = $replyTo ? "Reply-To: $replyTo\n" : '';
+        $log = sprintf("==== %s ====\nAan: %s\n%sOnderwerp: %s\n\n%s\n\n", date('Y-m-d H:i:s'), $to, $replyLine, $subject, $body);
         return file_put_contents(__DIR__ . '/../../storage/logs/mail.log', $log, FILE_APPEND | LOCK_EX) !== false;
     }
 
     $headers = [
         'From: ' . mb_encode_mimeheader($fromName) . " <$from>",
-        'Reply-To: ' . $from,
+        'Reply-To: ' . ($replyTo ?: $from),
         'MIME-Version: 1.0',
         'Content-Type: text/plain; charset=UTF-8',
         'Content-Transfer-Encoding: 8bit',

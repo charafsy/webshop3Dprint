@@ -22,6 +22,8 @@ if (is_post()) {
 
     if (mb_strlen($contactData['naam']) < 2) {
         $contactErrors['naam'] = 'Vul je naam in.';
+    } elseif (!valid_name($contactData['naam'])) {
+        $contactErrors['naam'] = 'Vul een geldige naam in.';
     }
     if (!filter_var($contactData['email'], FILTER_VALIDATE_EMAIL)) {
         $contactErrors['email'] = 'Vul een geldig e-mailadres in.';
@@ -108,10 +110,10 @@ require __DIR__ . '/../includes/header.php';
 <section class="section--tight">
     <div class="container form-layout">
         <div class="form-card glass reveal">
-            <form id="contact-form" data-validate data-demo novalidate method="post" action="#" enctype="multipart/form-data">
+            <form id="contact-form" data-validate novalidate method="post" action="<?= e(url('contact')) ?>" enctype="multipart/form-data"<?= $contactSent ? ' hidden' : '' ?>>
                 <?= csrf_field() ?>
                 <h2 class="h3" style="font-size:1.4rem;margin-bottom:1.5rem">Stuur een bericht</h2>
-                <div class="form-alert" role="alert" data-form-alert>Niet alle velden zijn juist ingevuld. Controleer de gemarkeerde velden.</div>
+                <div class="form-alert<?= $contactErrors ? ' is-visible' : '' ?>" role="alert" data-form-alert><?= e($contactErrors['_'] ?? $contactErrors['_spam'] ?? 'Niet alle velden zijn juist ingevuld. Controleer de gemarkeerde velden.') ?></div>
 
                 <div class="form-grid">
                     <div class="field">
@@ -161,7 +163,7 @@ require __DIR__ . '/../includes/header.php';
                 </div>
             </form>
 
-            <div class="form-success" data-form-success tabindex="-1">
+            <div class="form-success<?= $contactSent ? ' is-visible' : '' ?>" data-form-success tabindex="-1">
                 <div class="form-success__icon"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div>
                 <h2 class="h3" style="font-size:1.5rem">Bedankt voor je bericht!</h2>
                 <p>We hebben je bericht ontvangen en nemen binnen één werkdag contact met je op.</p>

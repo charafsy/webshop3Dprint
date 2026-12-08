@@ -21,6 +21,8 @@ if (is_post()) {
         if ($profile['street'] . $profile['house_number'] . $profile['postcode'] . $profile['city'] !== '') {
             validate_address($profile, $errors);
         }
+        if (!valid_name($profile['first_name'])) $errors['first_name'] = 'Vul een geldige voornaam in.';
+        if (!valid_name($profile['last_name'])) $errors['last_name'] = 'Vul een geldige achternaam in.';
         if (!$errors) {
             update_user_profile((int) $user['id'], $profile);
             flash('success', 'Je gegevens zijn opgeslagen.');
