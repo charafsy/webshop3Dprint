@@ -57,4 +57,9 @@ if ($page_file === null) {
     }
 }
 
-require __DIR__ . '/../src/pages/' . ($page_file ?? '404') . '.php';
+try {
+    require __DIR__ . '/../src/pages/' . ($page_file ?? '404') . '.php';
+} catch (PDOException $e) {
+    error_log('Databasefout: ' . $e->getMessage());
+    require __DIR__ . '/../src/pages/503.php';
+}
