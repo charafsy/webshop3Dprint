@@ -207,7 +207,12 @@
             history.replaceState(null, '', next.toString() ? `?${next}` : location.pathname);
         }
 
-        [search, min, max].forEach((el) => el.addEventListener('input', apply));
+        let filterTimer;
+        [search].forEach((el) => el.addEventListener('input', () => {
+            clearTimeout(filterTimer);
+            filterTimer = setTimeout(apply, 120);
+        }));
+        [min, max].forEach((el) => el.addEventListener('input', apply));
         [sort, ...catBoxes, ...matBoxes].forEach((el) => el.addEventListener('change', apply));
 
         $('#filters-reset').addEventListener('click', () => {
