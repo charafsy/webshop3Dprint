@@ -322,8 +322,6 @@
     $$('form[data-validate]').forEach((form) => {
         const inputs = $$('.field input, .field textarea, .field select', form);
         const alertBox = $('[data-form-alert]', form);
-        const isDemo = form.hasAttribute('data-demo');
-        const success = isDemo ? form.parentElement.querySelector('[data-form-success]') : null;
 
         inputs.forEach((input) => {
             input.addEventListener('blur', () => { if (input.value && input.type !== 'checkbox') validateField(input); });
@@ -366,15 +364,8 @@
             alertBox?.classList.remove('is-visible');
 
             // Echte formulieren (afrekenen, inloggen …) gaan gewoon naar de server
-            if (!isDemo) {
-                const button = $('button[type="submit"]', form);
-                if (button) setTimeout(() => { button.disabled = true; }, 0); // niet twee keer versturen
-                return;
-            }
-
-            e.preventDefault();
-            const honeypot = form.querySelector('input[name="website"]');
-            if (honeypot && honeypot.value) return;
+            const button = $('button[type="submit"]', form);
+            if (button) setTimeout(() => { button.disabled = true; }, 0); // niet twee keer versturen
         });
     });
 })();
